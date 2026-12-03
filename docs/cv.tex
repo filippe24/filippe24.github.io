@@ -1,0 +1,138 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb} 
+\IfFileExists{sourcesanspro.sty}{\usepackage[default]{sourcesanspro}}{\usepackage[scaled=0.95]{helvet}\renewcommand{\familydefault}{\sfdefault}}
+\usepackage[a4paper,margin=1.7cm,top=1.6cm,bottom=1.7cm]{geometry}
+\usepackage{xcolor,enumitem,titlesec,microtype,array,needspace,fancyhdr,lastpage}
+\usepackage{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+
+\definecolor{accent}{HTML}{2F5D8A}
+\definecolor{body}{HTML}{222222}
+\definecolor{muted}{HTML}{5F6670}
+\color{body}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=0.9em,itemsep=2pt,topsep=2pt,parsep=0pt,label={\color{accent}\textbullet}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\ifnum\value{page}>1 \small\bfseries Alberto Jovane\fi}
+\fancyhead[R]{\ifnum\value{page}>1 \small\color{muted}Curriculum Vitae\fi}
+\fancyfoot[R]{\small\color{muted}\thepage/\pageref{LastPage}}
+
+\titleformat{\section}{\needspace{4\baselineskip}\normalsize\bfseries\scshape\color{accent}}{}{0pt}{}[{\color{accent!35}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+
+\newlength{\datecol}\setlength{\datecol}{2.2cm}
+\newlength{\gap}\setlength{\gap}{0.3cm}
+\newcommand{\daterange}[2]{#1\par\hspace*{0.6em}{\color{accent}$\rightarrow$}\,#2}
+\newcommand{\entry}[4]{% dates, title, institution, body
+  \par\noindent
+  \begin{minipage}[t]{\datecol}\raggedright\leavevmode{\small\bfseries\color{accent}#1}\end{minipage}\hspace{\gap}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\datecol-\gap}\textbf{#2}\enspace{\color{muted}#3}\par#4\end{minipage}\par\vspace{7pt}}
+\newcommand{\simpleentry}[3]{% date, title, detail
+  \par\noindent
+  \begin{minipage}[t]{\datecol}\leavevmode{\small\bfseries\color{accent}#1}\end{minipage}\hspace{\gap}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\datecol-\gap}\textbf{#2}{\color{muted}\,---\,#3}\end{minipage}\par\vspace{2pt}}
+\newcommand{\eduentry}[4]{% dates, degree, institution, detail
+  \par\noindent
+  \begin{minipage}[t]{\datecol}\raggedright\leavevmode{\small\bfseries\color{accent}#1}\end{minipage}\hspace{\gap}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\datecol-\gap}\textbf{#2}\par{\color{muted}#3}\if\relax\detokenize{#4}\relax\else\par{\small\color{muted}#4}\fi\end{minipage}\par\vspace{5pt}}
+\newenvironment{rows}{\par\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash\leavevmode\small\bfseries\color{muted}}p{\datecol}@{\hspace{\gap}}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-\datecol-\gap}@{}}}{\end{tabular}\par}
+\newcommand{\pub}[1]{\par\noindent\hangindent=1.2em{\small #1}\par\vspace{2pt}}
+\newcommand{\placeholder}[1]{{\color{red!70!black}[#1]}}
+\newcommand{\note}[1]{{\par\footnotesize\itshape\color{red!70!black}$\triangleright$ #1\par}}
+
+\begin{document}
+
+{\fontsize{19}{22}\selectfont\bfseries Alberto Jovane}\quad{\color{accent}Software engineer and researcher}\par\vspace{3pt}
+{\small\color{muted}
+\href{mailto:jovanealberto@hotmail.com}{jovanealberto@hotmail.com}\enspace\textbar\enspace
+Saint-\'Etienne, France\enspace\textbar\enspace Italian citizen\enspace\textbar\enspace
+\href{https://www.linkedin.com/in/alberto-jovane/}{LinkedIn}\enspace\textbar\enspace
+\href{https://orcid.org/0000-0002-3880-3656}{ORCID}\enspace\textbar\enspace
+\href{https://scholar.google.com/citations?user=AmuZ4IAAAAAJ}{Google Scholar}\enspace\textbar\enspace\href{https://filippe24.github.io/}{Portfolio}\par}
+
+\section*{Profile}
+Computer engineer with a Ph.D. in Computer Science and a research background in real-time graphics, animation and multimodal capture. My work combines computational methods, research prototypes and experimental evaluation. I enjoy connecting observations and data with models that can be implemented and tested.
+
+\section*{Research experience}
+\entry{\daterange{Sep 2026}{present}}{Postdoctoral Researcher}{CNRS / LIRIS, Saint-\'Etienne}{%
+\begin{itemize}
+\item Analyse synchronised gaze, body-motion and speech streams from recorded conversations.
+\item Design perceptual studies and explore learning methods for classifying gaze.
+\end{itemize}}
+
+\entry{\daterange{Sep 2024}{Aug 2026}}{Marie Sk\l{}odowska-Curie Postdoctoral Fellow}{Trinity College Dublin}{%
+\begin{itemize}
+\item Led the capture of eight hours of two-person conversations for the DualFlow research project.
+\item Brought movement, gaze, facial expression and speech together to study how two people respond to each other during conversation.
+\end{itemize}}
+
+\entry{\daterange{Mar 2023}{Aug 2024}}{Postdoctoral Researcher}{Trinity College Dublin}{%
+\begin{itemize}
+\item Prepared motion data for Dog Code, a learned model that transfers human motion to a quadruped body, and integrated it into Unreal Engine.
+\item Built a real-time pipeline that streamed actors' motion capture onto a virtual animal.
+\item Co-supervised the doctoral researcher on the project.
+\end{itemize}}
+
+\entry{\daterange{Sep 2019}{Feb 2023}}{Doctoral Researcher}{Universit\'e de Rennes 1 / Inria}{%
+\begin{itemize}
+\item Developed a method that measures motion features in the camera's image space and warps character animation for a given viewpoint (Computers \& Graphics, 2023).
+\item Built a perception system that lets virtual agents sense and react to people around them (MIG 2023).
+\item Contributed to cost-based navigation in crowds and to haptic rendering of collisions in VR.
+\item Evaluated methods in user studies and built real-time C++/Unity prototypes.
+\end{itemize}}
+
+\entry{\daterange{Mar 2019}{Sep 2019}}{Research Intern}{Inria / Universit\'e de Rennes 1}{%
+\begin{itemize}
+\item Developed real-time camera planning that uses the scene's topology to move through 3D environments while keeping the subject visible (MIG 2020).
+\end{itemize}}
+
+
+\newpage\section*{Education}
+\eduentry{\daterange{Sep 2019}{Feb 2023}}{Ph.D. in Computer Science}{Universit\'e de Rennes 1 / Inria, France}{\textit{Modeling of reactive movement and non-verbal behaviors for the creation of digital agents for virtual reality.} Supervisors: J.~Pettr\'e, M.~Christie, A.-H.~Olivier, C.~Pacchierotti, L.~Hoyet.}
+\eduentry{\daterange{Sep 2017}{Oct 2019}}{M.Sc. Innovation and Research in Informatics}{Universitat Polit\`ecnica de Catalunya (UPC), Barcelona, Spain}{Specialisation in Computer Graphics and Virtual Reality.}
+\eduentry{\daterange{Sep 2011}{Jul 2015}}{B.Sc. Engineering of Computing Systems}{Politecnico di Milano, Italy}{}
+
+\section*{Awarded grants \& project collaborations}
+\simpleentry{2024}{Marie Sk\l{}odowska-Curie Fellowship}{Digi+ programme, Trinity College Dublin (DualFlow)}
+\simpleentry{}{CAPOEIRA, Ulysses programme}{co-wrote proposal and managed the Irish funding request under Prof. Rachel McDonnell's supervision}
+\simpleentry{}{Horizon 2020 PRESENT (collaboration)}{coordinated deliverables with academic and industrial partners, including Framestore and Cubic Motion}
+
+\section*{Selected publications}
+\pub{\textbf{Jovane A}, et al. \href{https://doi.org/10.1016/j.cag.2022.11.008}{\textit{Warping Character Animations Using Visual Motion Features.}} Computers \& Graphics, 2023.}
+\pub{Egan D, \textbf{Jovane A}, et al. \href{https://www.tara.tcd.ie/items/0dc1e6d3-2f8d-4374-8489-102c132060fd}{\textit{Dog Code: Human to Quadruped Embodiment Using Shared Codebooks.}} MIG, 2024.}
+\pub{\textbf{Jovane A}, Raimbaud P. \textit{A Perceptual Sensing System for Interactive Virtual Agents: towards Human-like Expressiveness and Reactiveness.} MIG, 2023.}
+\pub{\textbf{Jovane A}, Louarn A, Christie M. \href{https://doi.org/10.1145/3424636.3426892}{\textit{Topology-Aware Camera Control for Real-Time Applications.}} MIG, 2020.}
+\pub{\textit{Full list on \href{https://scholar.google.com/citations?user=AmuZ4IAAAAAJ}{Google Scholar}.}}
+
+
+\section*{Academic service}
+\begin{rows}
+Reviewing & ACM SIGGRAPH, IEEE TVCG, Computers \& Graphics, ACM SAP; IPC: IEEE ISMAR 2023, IEEE VR VHCIE 2024\\[2pt]
+Organisation & Co-organiser, workshop on proactive virtual agents, ACM IVA 2025\\
+ & Co-organiser, workshop on VR for human augmentation, IEEE VR 2025\\
+ & Local organisation, ACM SAP 2024; poster chair, ACM MIG 2023
+\end{rows}
+
+\section*{Teaching \& supervision}
+\begin{rows}
+Teaching & Trinity (2023--26): undergraduate and postgraduate lectures and research seminars.\\[2pt]
+Supervision & Trinity (2023--26) and LIRIS (since 2026): doctoral and master's co-supervision.
+\end{rows}
+
+
+\section*{Skills}
+\begin{rows}
+Programming & Python, C++, C\#; PyTorch, NumPy, SciPy, pandas, Matplotlib; PySide/PyQt\\[1pt]
+Multimodal data & Vicon and Xsens motion capture, Pupil Labs Neon eye tracking, facial capture; timecode synchronisation and alignment of multi-sensor streams\\[1pt]
+3D \& spatial & Camera control and visibility, viewpoint-based motion features, motion retargeting\\[1pt]
+Engines & Unreal Engine, Unity, Blender, MetaHuman, HLSL\\[1pt]
+Research & Experimental design and evaluation, user studies, real-time prototypes\\[1pt]
+Tooling & Git, CMake, Linux; uv, Ruff, Pyright, pytest\\[1pt]
+Languages & Italian (native); English, French, Spanish (fluent)
+\end{rows}
+
+\end{document}
