@@ -33,13 +33,7 @@
        Header & Introduction
        ===================================================================== -->
   <header class="intro">
-    <div class="intro-top">
-      <h1>Alberto Jovane</h1>
-      <ul class="link-list" aria-label="Documents">
-        <li><a href="docs/cv-pdf.pdf">Download CV</a></li>
-        <li><a href="docs/selected-work.pdf">Selected work (PDF)</a></li>
-      </ul>
-    </div>
+    <h1>Alberto Jovane</h1>
     <p class="intro-role">Software engineer and researcher</p>
     <p class="intro-summary">
       My work combines computational methods, research prototypes and
@@ -51,6 +45,59 @@
 
   <main id="main-content">
     <!-- ===================================================================
+         Current Research
+         =================================================================== -->
+    <section class="current-research" aria-labelledby="current-heading">
+      <div class="project-copy">
+        <h2 id="current-heading" class="project-title">
+          OcuMo — movement and gaze in conversation
+        </h2>
+        <span class="project-meta">Trinity College Dublin / ADAPT Centre · CNRS / LIRIS, Saint-Étienne</span>
+        <p>
+          At Trinity College Dublin, I led the recording of eight hours of
+          two-person conversations for the DualFlow project. The resulting
+          dataset, OcuMo, brings together body motion, gaze, facial expression
+          and speech. At CNRS/LIRIS, I’m using these recordings to study how
+          people perceive an interaction and to explore models for classifying gaze.
+        </p>
+        <ul class="link-list" aria-label="Project links">
+          <li><a href="https://ocumo-research-design-261107.zippymaple513.chatgpt.site/">Dataset preview (work in progress)</a></li>
+          <li><a href="https://filippe24.codeberg.page/aligner/">Aligner — synchronisation and inspection tool</a></li>
+          <li><a href="https://hey-yaeh.github.io/DualFlow/">Project page</a></li>
+        </ul>
+        <p class="project-note">The OcuMo web demo uses illustrative data.</p>
+      </div>
+
+      <figure class="project-media">
+        <!--
+          Replace media/gaze.mp4 and media/gaze.jpg with the 8–12 s Unreal
+          two-person reconstruction (or interactive 3D preview) once ready.
+        -->
+        <video
+          controls
+          playsinline
+          loop
+          muted
+          preload="none"
+          width="800"
+          height="328"
+          poster="media/gaze.jpg"
+          src="media/gaze.mp4"
+          aria-label="Eye movement visualised against a virtual scene and a camera view"
+        >
+          <p>
+            Your browser does not support embedded video.
+            <a href="media/gaze.mp4">Download the clip (MP4)</a>.
+          </p>
+        </video>
+        <figcaption>
+          Eye movement shown against two backgrounds. Gaze is one of the signals
+          recorded alongside body movement, facial expression and speech.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================================================================
          Selected Work
          Link order wherever available: Paper · Full video · Project page
          =================================================================== -->
@@ -59,10 +106,10 @@
       <!-- Project 1: Motion warping -->
       <article class="project">
         <div class="project-copy">
-          <span class="project-meta">Computers &amp; Graphics · 2023</span>
           <h2 class="project-title">
             Editing motion from the camera’s viewpoint
           </h2>
+          <span class="project-meta">Inria / Université de Rennes<br>Computers &amp; Graphics · 2023</span>
           <p>
             A gesture that reads clearly from one angle can almost disappear
             from another. I developed a way to adjust a character’s movement
@@ -72,6 +119,7 @@
           <ul class="link-list" aria-label="Project links">
             <li><a href="https://doi.org/10.1016/j.cag.2022.11.008">Paper</a></li>
             <li><a href="https://www.youtube.com/watch?v=g0k3V6w65QI">Full video</a></li>
+            <li><a href="https://univ-rennes2.hal.science/tel-04189367/">PhD thesis</a></li>
           </ul>
         </div>
 
@@ -103,8 +151,8 @@
       <!-- Project 2: Dog Code -->
       <article class="project">
         <div class="project-copy">
-          <span class="project-meta">ACM Motion, Interaction and Games · 2024</span>
           <h2 class="project-title">Dog Code</h2>
+          <span class="project-meta">Trinity College Dublin<br>ACM Motion, Interaction and Games · 2024</span>
           <p>
             How can an actor perform as a four-legged animal? At Trinity I
             prepared the motion data and integrated our team’s learned
@@ -119,10 +167,9 @@
 
         <figure class="project-media">
           <!--
-            Currently showing the landscape in-engine still (clearer than the
-            white-slide clip). When a continuous in-engine clip with the
-            performer inset is ready, swap this <img> for a <video> with
-            poster="dog-code.jpg".
+            Currently showing the landscape in-engine still. When a continuous
+            in-engine clip with the performer inset is ready, swap this <img>
+            for a <video> with poster="dog-code.jpg".
           -->
           <img
             src="dog-code.jpg"
@@ -141,8 +188,8 @@
       <!-- Project 3: Virtual camera control -->
       <article class="project">
         <div class="project-copy">
-          <span class="project-meta">ACM Motion, Interaction and Games · 2020</span>
           <h2 class="project-title">Planning a virtual camera’s path</h2>
+          <span class="project-meta">Inria / Université de Rennes<br>ACM Motion, Interaction and Games · 2020</span>
           <p>
             A following camera needs somewhere to go when a wall blocks its
             view. I built a Unity prototype that uses the layout of a scene to
@@ -183,7 +230,7 @@
 
       <article class="project">
         <div class="project-copy">
-          <span class="project-meta">Venue · Year</span>
+          <span class="project-meta">Venue · Year · Institution</span>
           <h2 class="project-title">Project title</h2>
           <p>Short, plain-language summary of what you developed and tested.</p>
           <ul class="link-list" aria-label="Project links">
@@ -209,58 +256,6 @@
       </article>
       -->
     </section>
-
-    <!-- ===================================================================
-         Current Research
-         =================================================================== -->
-    <section class="current-research" aria-labelledby="current-heading">
-      <div class="project-copy">
-        <span class="project-meta">
-          Current research · CNRS / LIRIS, Saint-Étienne
-        </span>
-        <h2 id="current-heading" class="project-title">
-          Movement and gaze in conversation
-        </h2>
-        <p>
-          During my DualFlow fellowship at Trinity College Dublin, I led the
-          capture of eight hours of two-person conversations, recording body
-          movement, facial expression, gaze and speech. At CNRS/LIRIS, I’m using
-          these recordings for perceptual studies and exploring models for gaze
-          classification.
-        </p>
-        <ul class="link-list" aria-label="Project links">
-          <li><a href="https://hey-yaeh.github.io/DualFlow/">Project page</a></li>
-        </ul>
-      </div>
-
-      <figure class="project-media">
-        <!--
-          Replace media/gaze.mp4 and media/gaze.jpg with the 8–12 s Unreal
-          two-person reconstruction (with gaze inset) once exported.
-        -->
-        <video
-          controls
-          playsinline
-          loop
-          muted
-          preload="none"
-          width="800"
-          height="328"
-          poster="media/gaze.jpg"
-          src="media/gaze.mp4"
-          aria-label="Eye movement visualised against a virtual scene and a camera view"
-        >
-          <p>
-            Your browser does not support embedded video.
-            <a href="media/gaze.mp4">Download the clip (MP4)</a>.
-          </p>
-        </video>
-        <figcaption>
-          Eye movement shown against two backgrounds. Gaze is one of the signals
-          recorded alongside body movement, facial expression and speech.
-        </figcaption>
-      </figure>
-    </section>
   </main>
 
   <!-- =====================================================================
@@ -271,6 +266,7 @@
     <nav aria-label="Contact and profiles">
       <ul class="link-list">
         <li><a href="mailto:jovanealberto@hotmail.com">Email</a></li>
+        <li><a href="docs/cv-pdf.pdf" download>CV</a></li>
         <li><a href="https://www.linkedin.com/in/alberto-jovane/">LinkedIn</a></li>
         <li><a href="https://scholar.google.com/citations?user=AmuZ4IAAAAAJ">Google Scholar</a></li>
         <li><a href="https://orcid.org/0000-0002-3880-3656">ORCID</a></li>
