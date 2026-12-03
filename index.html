@@ -1,5 +1,281 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Alberto Jovane · Computer graphics research</title><meta name="description" content="Selected research in character animation, motion retargeting and real-time camera control by Alberto Jovane."><style>
-:root{color-scheme:light;--ink:#20302e;--teal:#116655;--line:#c7d4c9}*{box-sizing:border-box}body{margin:0;background:#f7f8f2;color:var(--ink);font:1.06rem/1.6 system-ui,sans-serif}main,footer{max-width:940px;margin:auto;padding:0 clamp(20px,5vw,55px)}header{padding:4rem 0 2rem;border-bottom:2px solid var(--ink)}h1,h2{font:normal clamp(2rem,5vw,3.2rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:0 0 1rem}h1{font-size:clamp(3rem,8vw,5.4rem)}p{max-width:69ch}a{color:var(--teal);text-underline-offset:.2em}a:focus-visible{outline:3px solid #875000}nav,.links{display:flex;gap:.6rem 1.6rem;flex-wrap:wrap}article{padding:2.5rem 0;border-bottom:1px solid var(--line)}.meta{font-size:.88rem;color:#496650;margin:0 0 .7rem}iframe{display:block;border:0;width:100%;aspect-ratio:16/9;background:#172525}figure{margin:1.2rem 0}img{display:block;width:100%;height:auto}figcaption,footer{font-size:.9rem}footer{padding-top:1rem;padding-bottom:2rem}</style></head><body><main><header><h1>Alberto Jovane</h1><p>Software engineer and researcher in computer graphics. I study how characters move, how cameras shape what we see, and how to test those ideas in real time.</p><nav aria-label="Research links"><a href="selected-work.pdf">Download selected work (PDF)</a><a href="https://scholar.google.com/citations?user=AmuZ4IAAAAAJ">Google Scholar</a><a href="https://orcid.org/0000-0002-3880-3656">ORCID</a></nav></header>
-<article><p class="meta">Computers &amp; Graphics · 2023 · First author</p><h2>Warping character animations using visual motion features</h2><p>I developed a method for adapting a character’s movement using features measured from the camera viewpoint. We tested the resulting animations with viewers.</p><iframe title="Research video on warping character animations using visual motion features" src="https://www.youtube-nocookie.com/embed/g0k3V6w65QI" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="links"><a href="https://www.youtube.com/watch?v=g0k3V6w65QI">Watch on YouTube</a><a href="https://doi.org/10.1016/j.cag.2022.11.008">Read the paper</a></p></article>
-<article><p class="meta">ACM Motion, Interaction and Games · 2024 · Co-author</p><h2>Dog Code</h2><p>How can a human actor perform as a quadruped? At Trinity I prepared motion data and integrated our team’s retargeting model into Unreal Engine so the actor could see the resulting movement in real time.</p><figure><img src="dog-code.jpg" width="1050" height="292" alt="Comparison of human performance and the corresponding quadruped animation from Dog Code"><figcaption>From Egan, Jovane, Szkaradek, Fletcher, Cosker and McDonnell (2024).</figcaption></figure><p class="links"><a href="https://doi.org/10.1145/3677388.3696339">Paper and supplementary material</a><a href="https://www.tara.tcd.ie/items/0dc1e6d3-2f8d-4374-8489-102c132060fd">Open-access manuscript</a></p></article>
-<article><p class="meta">ACM Motion, Interaction and Games · 2020 · First author</p><h2>Topology-aware camera control for real-time applications</h2><p>I built a Unity prototype that moves a virtual camera through a scene while keeping its subject visible. This work with Amaury Louarn and Marc Christie explored how the layout of a scene can guide camera movement.</p><a href="https://doi.org/10.1145/3424636.3426892">Read the paper</a></article></main><footer><a href="mailto:jovanealberto@hotmail.com">Contact Alberto</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alberto Jovane · Software engineer and researcher</title>
+  <meta
+    name="description"
+    content="Computational methods, research prototypes and experimental evaluation in character animation, virtual camera control and multimodal conversation capture."
+  >
+
+  <!-- Social sharing metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alberto Jovane · Software engineer and researcher">
+  <meta
+    property="og:description"
+    content="Computational methods, research prototypes and experimental evaluation in character animation, virtual camera control and multimodal conversation capture."
+  >
+
+  <!-- Minimal inline SVG favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23125950'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23f8f6f1'%3EAJ%3C/text%3E%3C/svg%3E"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to projects</a>
+
+  <!-- =====================================================================
+       Header & Introduction
+       ===================================================================== -->
+  <header class="intro">
+    <div class="intro-top">
+      <h1>Alberto Jovane</h1>
+      <ul class="link-list" aria-label="Documents">
+        <li><a href="docs/cv-pdf.pdf">Download CV</a></li>
+        <li><a href="docs/selected-work.pdf">Selected work (PDF)</a></li>
+      </ul>
+    </div>
+    <p class="intro-role">Software engineer and researcher</p>
+    <p class="intro-summary">
+      My work combines computational methods, research prototypes and
+      experimental evaluation. Recent projects include character animation,
+      virtual camera control and the capture of movement and gaze during
+      conversation.
+    </p>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         Selected Work
+         Link order wherever available: Paper · Full video · Project page
+         =================================================================== -->
+    <section aria-label="Selected work">
+
+      <!-- Project 1: Motion warping -->
+      <article class="project">
+        <div class="project-copy">
+          <span class="project-meta">Computers &amp; Graphics · 2023</span>
+          <h2 class="project-title">
+            Editing motion from the camera’s viewpoint
+          </h2>
+          <p>
+            A gesture that reads clearly from one angle can almost disappear
+            from another. I developed a way to adjust a character’s movement
+            using features measured in the camera image. We tested the resulting
+            animations with viewers.
+          </p>
+          <ul class="link-list" aria-label="Project links">
+            <li><a href="https://doi.org/10.1016/j.cag.2022.11.008">Paper</a></li>
+            <li><a href="https://www.youtube.com/watch?v=g0k3V6w65QI">Full video</a></li>
+          </ul>
+        </div>
+
+        <figure class="project-media">
+          <video
+            controls
+            playsinline
+            loop
+            muted
+            preload="none"
+            width="600"
+            height="280"
+            poster="media/warping.jpg"
+            src="media/warping.mp4"
+            aria-label="Original and warped versions of the same animation, side by side"
+          >
+            <p>
+              Your browser does not support embedded video.
+              <a href="media/warping.mp4">Download the clip (MP4)</a>.
+            </p>
+          </video>
+          <figcaption>
+            Watch the gesture in each version from the same camera position.
+            Original on the left, warped on the right.
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- Project 2: Dog Code -->
+      <article class="project">
+        <div class="project-copy">
+          <span class="project-meta">ACM Motion, Interaction and Games · 2024</span>
+          <h2 class="project-title">Dog Code</h2>
+          <p>
+            How can an actor perform as a four-legged animal? At Trinity I
+            prepared the motion data and integrated our team’s learned
+            retargeting model into Unreal Engine so the actor could see the
+            quadruped respond in real time.
+          </p>
+          <ul class="link-list" aria-label="Project links">
+            <li><a href="https://www.tara.tcd.ie/items/0dc1e6d3-2f8d-4374-8489-102c132060fd">Paper</a></li>
+            <li><a href="https://doi.org/10.1145/3677388.3696339">Full video</a></li>
+          </ul>
+        </div>
+
+        <figure class="project-media">
+          <!--
+            Currently showing the landscape in-engine still (clearer than the
+            white-slide clip). When a continuous in-engine clip with the
+            performer inset is ready, swap this <img> for a <video> with
+            poster="dog-code.jpg".
+          -->
+          <img
+            src="dog-code.jpg"
+            width="1050"
+            height="292"
+            alt="Two poses from Dog Code showing the human performer inset alongside the virtual dog responding in Unreal Engine"
+          >
+          <figcaption>
+            Two poses from the real-time Unreal Engine system: the performer
+            inset drives the virtual dog. From Egan, Jovane, Szkaradek,
+            Fletcher, Cosker and McDonnell (2024).
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- Project 3: Virtual camera control -->
+      <article class="project">
+        <div class="project-copy">
+          <span class="project-meta">ACM Motion, Interaction and Games · 2020</span>
+          <h2 class="project-title">Planning a virtual camera’s path</h2>
+          <p>
+            A following camera needs somewhere to go when a wall blocks its
+            view. I built a Unity prototype that uses the layout of a scene to
+            plan camera movement while keeping a moving subject visible.
+          </p>
+          <ul class="link-list" aria-label="Project links">
+            <li><a href="https://doi.org/10.1145/3424636.3426892">Paper</a></li>
+          </ul>
+        </div>
+
+        <figure class="project-media">
+          <video
+            controls
+            playsinline
+            loop
+            muted
+            preload="none"
+            width="600"
+            height="338"
+            poster="media/camera.jpg"
+            src="media/camera.mp4"
+            aria-label="Camera following a character around a wall obstacle"
+          >
+            <p>
+              Your browser does not support embedded video.
+              <a href="media/camera.mp4">Download the clip (MP4)</a>.
+            </p>
+          </video>
+          <figcaption>
+            Camera navigation in a simple scene. Follow the framing as the
+            character moves around the wall.
+          </figcaption>
+        </figure>
+      </article>
+
+      <!--
+      Template for adding a new project:
+
+      <article class="project">
+        <div class="project-copy">
+          <span class="project-meta">Venue · Year</span>
+          <h2 class="project-title">Project title</h2>
+          <p>Short, plain-language summary of what you developed and tested.</p>
+          <ul class="link-list" aria-label="Project links">
+            <li><a href="https://example.com">Paper</a></li>
+            <li><a href="https://example.com">Full video</a></li>
+            <li><a href="https://example.com">Project page</a></li>
+          </ul>
+        </div>
+
+        <figure class="project-media">
+          <video
+            controls
+            playsinline
+            loop
+            muted
+            preload="none"
+            poster="media/example.jpg"
+            src="media/example.mp4"
+            aria-label="Brief visual description of the video"
+          ></video>
+          <figcaption>Caption explaining what to look for in the clip.</figcaption>
+        </figure>
+      </article>
+      -->
+    </section>
+
+    <!-- ===================================================================
+         Current Research
+         =================================================================== -->
+    <section class="current-research" aria-labelledby="current-heading">
+      <div class="project-copy">
+        <span class="project-meta">
+          Current research · CNRS / LIRIS, Saint-Étienne
+        </span>
+        <h2 id="current-heading" class="project-title">
+          Movement and gaze in conversation
+        </h2>
+        <p>
+          During my DualFlow fellowship at Trinity College Dublin, I led the
+          capture of eight hours of two-person conversations, recording body
+          movement, facial expression, gaze and speech. At CNRS/LIRIS, I’m using
+          these recordings for perceptual studies and exploring models for gaze
+          classification.
+        </p>
+        <ul class="link-list" aria-label="Project links">
+          <li><a href="https://hey-yaeh.github.io/DualFlow/">Project page</a></li>
+        </ul>
+      </div>
+
+      <figure class="project-media">
+        <!--
+          Replace media/gaze.mp4 and media/gaze.jpg with the 8–12 s Unreal
+          two-person reconstruction (with gaze inset) once exported.
+        -->
+        <video
+          controls
+          playsinline
+          loop
+          muted
+          preload="none"
+          width="800"
+          height="328"
+          poster="media/gaze.jpg"
+          src="media/gaze.mp4"
+          aria-label="Eye movement visualised against a virtual scene and a camera view"
+        >
+          <p>
+            Your browser does not support embedded video.
+            <a href="media/gaze.mp4">Download the clip (MP4)</a>.
+          </p>
+        </video>
+        <figcaption>
+          Eye movement shown against two backgrounds. Gaze is one of the signals
+          recorded alongside body movement, facial expression and speech.
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer class="site-footer">
+    <span class="footer-identity">Alberto Jovane · Saint-Étienne, France</span>
+    <nav aria-label="Contact and profiles">
+      <ul class="link-list">
+        <li><a href="mailto:jovanealberto@hotmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/alberto-jovane/">LinkedIn</a></li>
+        <li><a href="https://scholar.google.com/citations?user=AmuZ4IAAAAAJ">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0002-3880-3656">ORCID</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>
