@@ -72,10 +72,6 @@
       </div>
 
       <figure class="project-media">
-        <!--
-          Replace media/gaze.mp4 and media/gaze.jpg with the 8–12 s Unreal
-          two-person reconstruction (or interactive 3D preview) once ready.
-        -->
         <video
           controls
           playsinline
@@ -83,21 +79,61 @@
           muted
           preload="none"
           width="800"
-          height="328"
-          poster="media/gaze.jpg"
-          src="media/gaze.mp4"
-          aria-label="Eye movement visualised against a virtual scene and a camera view"
+          height="450"
+          poster="media/ocumo-conversation.webp"
+          src="media/ocumo-conversation.mp4"
+          aria-label="Two speakers’ recorded movements reconstructed with virtual characters in Unreal Engine"
         >
           <p>
             Your browser does not support embedded video.
-            <a href="media/gaze.mp4">Download the clip (MP4)</a>.
+            <a href="media/ocumo-conversation.mp4">Download the clip (MP4)</a>.
           </p>
         </video>
         <figcaption>
-          Eye movement shown against two backgrounds. Gaze is one of the signals
-          recorded alongside body movement, facial expression and speech.
+          Ten seconds of a two-person conversation reconstructed in Unreal
+          Engine. Both speakers’ movements are shown together; gaze is not
+          overlaid in this extract.
         </figcaption>
       </figure>
+
+      <details class="tool-details">
+        <summary>Recording and captured modalities</summary>
+        <div class="tool-content">
+          <div>
+            <p>
+              The recording setup captures both people in a conversation:
+              their movements, where they look, their facial expressions and
+              what they say. First-person video and tracked props provide
+              context for their interactions.
+            </p>
+            <p>
+              The devices have different sampling rates and clocks. I’m
+              developing <a href="https://filippe24.codeberg.page/aligner/">Aligner</a>
+              to bring video, audio and motion capture onto a shared timeline:
+              review takes, correct timing offsets and drift, check recordings
+              together and export synchronised extracts.
+            </p>
+          </div>
+          <dl class="capture-modalities">
+            <div>
+              <dt>Body motion</dt>
+              <dd>Motion capture of both speakers’ gestures and posture.</dd>
+            </div>
+            <div>
+              <dt>Gaze</dt>
+              <dd>Eye tracking to study where each person looks during the exchange.</dd>
+            </div>
+            <div>
+              <dt>Facial expression</dt>
+              <dd>Facial capture alongside body movement and gaze.</dd>
+            </div>
+            <div>
+              <dt>Speech</dt>
+              <dd>Audio to relate spoken turns to non-verbal behaviour.</dd>
+            </div>
+          </dl>
+        </div>
+      </details>
     </section>
 
     <!-- ===================================================================
@@ -116,7 +152,9 @@
           <p>
             A gesture that reads clearly from one angle can almost disappear
             from another. I developed a way to adjust a character’s movement
-            using features measured in the camera image. We tested the resulting
+            using features measured in the camera image. A real-time solver
+            adjusts the skeleton to change how much of a gesture is visible,
+            including when an object blocks the view. We tested the resulting
             animations with viewers.
           </p>
           <ul class="link-list" aria-label="Project links">
@@ -133,20 +171,21 @@
             loop
             muted
             preload="none"
-            width="600"
-            height="280"
-            poster="media/warping.jpg"
-            src="media/warping.mp4"
+            width="960"
+            height="450"
+            poster="media/motion-viewpoint.webp"
+            src="media/motion-viewpoint.mp4"
             aria-label="Original and warped versions of the same animation, side by side"
           >
             <p>
               Your browser does not support embedded video.
-              <a href="media/warping.mp4">Download the clip (MP4)</a>.
+              <a href="media/motion-viewpoint.mp4">Download the clip (MP4)</a>.
             </p>
           </video>
           <figcaption>
-            Watch the gesture in each version from the same camera position.
-            Original on the left, warped on the right.
+            The same viewpoint, with the original on the left and the edited
+            motion on the right. The adjusted gesture reaches beyond the monitor
+            so the observer can see it.
           </figcaption>
         </figure>
       </article>
@@ -169,20 +208,17 @@
         </div>
 
         <figure class="project-media">
-          <!--
-            Currently showing the landscape in-engine still. When a continuous
-            in-engine clip with the performer inset is ready, swap this <img>
-            for a <video> with poster="dog-code.jpg".
-          -->
-          <img
-            src="dog-code.jpg"
-            width="1050"
-            height="292"
-            alt="Two poses from Dog Code showing the human performer inset alongside the virtual dog responding in Unreal Engine"
-          >
+          <video controls playsinline loop muted preload="none"
+            src="media/dog-code-performance.mp4"
+            poster="media/dog-code-performance.webp"
+            width="960" height="540"
+            aria-label="An outdoor virtual dog jumps, sits and raises a paw in response to the performer shown in the inset">
+            <p><a href="media/dog-code-performance.mp4">Download the Dog Code clip (MP4)</a>.</p>
+          </video>
           <figcaption>
-            Two poses from the real-time Unreal Engine system: the performer
-            inset drives the virtual dog. From Egan, Jovane, Szkaradek,
+            A continuous outdoor sequence: the performer in the inset drives
+            the virtual dog’s jump, sit and raised paw in real time.
+            From Egan, Jovane, Szkaradek,
             Fletcher, Cosker and McDonnell (2024).
           </figcaption>
         </figure>
@@ -195,8 +231,10 @@
           <span class="project-meta">Inria / Université de Rennes<br>ACM Motion, Interaction and Games · 2020</span>
           <p>
             A following camera needs somewhere to go when a wall blocks its
-            view. I built a Unity prototype that uses the layout of a scene to
-            plan camera movement while keeping a moving subject visible.
+            view. I built a Unity prototype that turns the scene layout into a
+            graph of camera positions and connecting paths, with visibility
+            information computed in advance. At runtime, the camera follows
+            this graph to frame a moving subject as it navigates the scene.
           </p>
           <ul class="link-list" aria-label="Project links">
             <li><a href="https://doi.org/10.1145/3424636.3426892">Paper</a></li>
@@ -210,20 +248,21 @@
             loop
             muted
             preload="none"
-            width="600"
-            height="338"
-            poster="media/camera.jpg"
-            src="media/camera.mp4"
-            aria-label="Camera following a character around a wall obstacle"
+            width="960"
+            height="270"
+            poster="media/camera-path-comparison.webp"
+            src="media/camera-path-comparison.mp4"
+            aria-label="Overhead camera path on the left and the corresponding view following a character around a corner on the right"
           >
             <p>
               Your browser does not support embedded video.
-              <a href="media/camera.mp4">Download the clip (MP4)</a>.
+              <a href="media/camera-path-comparison.mp4">Download the clip (MP4)</a>.
             </p>
           </video>
           <figcaption>
-            Camera navigation in a simple scene. Follow the framing as the
-            character moves around the wall.
+            Left: the camera path seen from above. Right: the corresponding
+            shot. As the character rounds the corner, the camera changes path
+            to keep the subject visible. Both views play together in one clip.
           </figcaption>
         </figure>
       </article>

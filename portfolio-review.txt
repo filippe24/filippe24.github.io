@@ -1,0 +1,36 @@
+Portfolio review — review/portfolio-references — 4 December 2026
+
+Preview: open index.html, or run python -m http.server 8000 --bind 127.0.0.1
+and visit http://127.0.0.1:8000. Nothing has been published.
+
+Applied the supplied copy, OcuMo-first project order, institution and venue
+metadata beneath titles, dataset and Aligner links, illustrative-data notice,
+and a single footer CV download. Selected-work PDF remains available in docs
+for standalone applications. Existing CSS edits and collaborator credits remain.
+
+Updates from the four locally supplied reference presentations:
+- OcuMo: ten-second Unreal reconstruction of both speakers, replacing the
+  gaze-only preview. No unrelated gaze inset has been added.
+- Recording: expandable explanation of the setup and four modalities (body
+  motion, gaze, facial expression and speech), with first-person video and
+  tracked props for context. Removed the outdated Aligner interface preview.
+  Updated Aligner's description against its current website: review, timing
+  offsets and drift correction, joint inspection and synchronised exports.
+- Dog Code: continuous 13.5-second outdoor performance with the performer
+  inset preserved, a new WebP poster and the existing collaborator credits.
+- Camera: corresponding overhead path and resulting shot combined into one
+  twelve-second video, preserving their original timing.
+- Motion editing: complete 12.2-second original/edited gesture comparison,
+  with an explanation of the image-based skeleton adjustment.
+
+Only selected, compressed extracts and posters were added to media/.
+Original presentations, extraction tools, provenance, validation results and
+preview screenshots remain in references-not-to-push/. That directory is
+ignored by Git and contains no tracked files. Private sources are not linked.
+
+Validation: all relative file references resolve; all four project videos
+decode and play in Chrome with controls; all posters load; the CV is a PDF.
+No horizontal overflow at 320, 390, 780 or 1440 pixels, including with Aligner
+expanded. Desktop and mobile screenshots reviewed. No browser script errors.
+
+Review the selected extracts before publishing. Nothing has been pushed.

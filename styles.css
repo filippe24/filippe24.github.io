@@ -271,6 +271,59 @@ img {
   margin: clamp(18px, 2.4vw, 26px) 0 4px;
 }
 
+.tool-details {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border-top: 1px solid var(--border-strong);
+  padding-top: 16px;
+}
+
+.tool-details summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.tool-details summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.tool-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 24px;
+  padding-top: 20px;
+  font-size: 0.92rem;
+}
+
+.capture-modalities {
+  margin: 0;
+}
+
+.capture-modalities > div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.capture-modalities > div:first-child {
+  padding-top: 0;
+}
+
+.capture-modalities > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.capture-modalities dt {
+  font-weight: 600;
+}
+
+.capture-modalities dd {
+  margin: 3px 0 0;
+  color: var(--ink-muted);
+}
+
 .current-research .project-copy p {
   max-width: 54ch;
 }
@@ -318,6 +371,10 @@ img {
    ========================================================================== */
 
 @media (max-width: 780px) {
+  .tool-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .project,
   .current-research {
     grid-template-columns: minmax(0, 1fr);
